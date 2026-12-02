@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Color Matching Game</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- HALAMAN UTAMA -->
+        <section id="home" class="screen active">
+
+            <div class="logo">🎨</div>
+
+            <h1>Color Matching</h1>
+
+            <p class="subtitle">
+                Let's Learn Colors and Have Fun!
+            </p>
+
+            <div class="info-box">
+                <div>
+                    <h2>100</h2>
+                    <p>Colors</p>
+                </div>
+
+                <div>
+                    <h2>15s</h2>
+                    <p>Per Question</p>
+                </div>
+
+                <div>
+                    <h2>100</h2>
+                    <p>Questions</p>
+                </div>
+            </div>
+
+            <button class="main-btn" onclick="showInstructions()">
+                MULAI BERMAIN
+            </button>
+
+            <p class="footer-text">
+                Educational Game | HTML CSS JavaScript
+            </p>
+
+        </section>
+
+
+        <!-- HALAMAN INSTRUKSI -->
+        <section id="instruction" class="screen">
+
+            <h1>📖 How to Play</h1>
+
+            <div class="instruction-box">
+
+                <p>1. Perhatikan warna yang muncul di layar.</p>
+
+                <p>2. Pilih nama warna yang sesuai.</p>
+
+                <p>3. Setiap soal memiliki waktu 15 detik.</p>
+
+                <p>4. Jawaban benar mendapatkan 10 poin.</p>
+
+                <p>5. Selesaikan 100 pertanyaan.</p>
+
+                <p>6. Lihat hasil akhir permainanmu!</p>
+
+            </div>
+
+            <button class="main-btn" onclick="startGame()">
+                SAYA SIAP!
+            </button>
+
+            <button class="back-btn" onclick="showHome()">
+                Kembali
+            </button>
+
+        </section>
+
+
+        <!-- HALAMAN PERMAINAN -->
+        <section id="game" class="screen">
+
+            <div class="game-header">
+
+                <div class="stat">
+                    <span>⭐ Skor</span>
+                    <strong id="score">0</strong>
+                </div>
+
+                <div class="stat">
+                    <span>📝 Soal</span>
+                    <strong id="questionNumber">1/100</strong>
+                </div>
+
+                <div class="stat">
+                    <span>⏱️ Waktu</span>
+                    <strong id="timer">15</strong>
+                </div>
+
+            </div>
+
+            <div class="progress-container">
+                <div id="progressBar"></div>
+            </div>
+
+            <h2 class="question-title">
+                What is this color?
+            </h2>
+
+            <div id="colorBox" class="color-box"></div>
+
+            <p id="feedback" class="feedback">
+                Pilih nama warna yang benar!
+            </p>
+
+            <div id="answerContainer" class="answer-container">
+
+                <button class="answer-btn"></button>
+                <button class="answer-btn"></button>
+                <button class="answer-btn"></button>
+                <button class="answer-btn"></button>
+
+            </div>
+
+            <button id="nextBtn" class="main-btn hidden"
+                onclick="nextQuestion()">
+                SOAL BERIKUTNYA →
+            </button>
+
+        </section>
+
+
+        <!-- HALAMAN HASIL -->
+        <section id="result" class="screen">
+
+            <div class="result-icon">🏆</div>
+
+            <h1>Game Completed!</h1>
+
+            <p class="subtitle">
+                Selamat! Kamu telah menyelesaikan permainan.
+            </p>
+
+            <div class="result-box">
+
+                <p>Total Skor</p>
+
+                <h2 id="finalScore">0</h2>
+
+                <div class="result-details">
+
+                    <div>
+                        <span id="correctAnswers">0</span>
+                        <p>Benar</p>
+                    </div>
+
+                    <div>
+                        <span id="wrongAnswers">0</span>
+                        <p>Salah</p>
+                    </div>
+
+                    <div>
+                        <span id="accuracy">0%</span>
+                        <p>Akurasi</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <h2 id="resultMessage">Great Job!</h2>
+
+            <button class="main-btn" onclick="startGame()">
+                🔄 MAIN KEMBALI
+            </button>
+
+            <button class="back-btn" onclick="showHome()">
+                HALAMAN UTAMA
+            </button>
+
+        </section>
+
+    </div>
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>
